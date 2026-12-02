@@ -157,6 +157,9 @@
   .rank{font-family:var(--font-head);font-weight:900;font-size:1.5rem;color:var(--navy)}
   .rank.mid{color:var(--brand-blue)}
   rect.hit:hover{opacity:.85}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat-grid .kpi{box-shadow:none}
+  @media (max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -289,9 +292,34 @@
   <div class="sec-head">
     <p class="eyebrow">Google Business Profile</p>
     <h2>Your Google listing</h2>
-    <p>Your listing holds a <b>4.5 star</b> rating from <b>299 reviews</b>, with 233 of them five stars.
+    <p>Your listing was viewed <b>113,262 times</b> and appeared in <b>61,159 searches</b>, and 88% of those views
+      were on a phone. It holds a <b>4.5 star</b> rating from <b>299 reviews</b>, with 233 of them five stars.
       The two restaurants ranked above you for "seafood restaurant" each have more than 1,700 reviews,
       so review count is the biggest lever for moving up.</p>
+  </div>
+  <div class="stat-grid">
+    <div class="kpi"><div class="label">Website clicks</div><div class="value">6,649</div></div>
+    <div class="kpi"><div class="label">Menu views</div><div class="value">4,644</div></div>
+    <div class="kpi"><div class="label">Direction requests</div><div class="value">2,852</div></div>
+    <div class="kpi"><div class="label">Calls</div><div class="value">243</div></div>
+  </div>
+  <div class="panel tight" style="margin-top:20px">
+    <p class="chart-title">Top searches that showed your listing</p>
+    <p class="chart-note">Your top searches were people looking for a restaurant in Mystic, not searching your name.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Search</th><th style="text-align:right">Times shown</th></tr></thead>
+        <tbody>
+          <tr><td>restaurants</td><td class="n">8,814</td></tr>
+          <tr><td>restaurants in mystic ct</td><td class="n">3,981</td></tr>
+          <tr><td>mystic restaurants</td><td class="n">3,770</td></tr>
+          <tr><td>mystic ct restaurants</td><td class="n">3,111</td></tr>
+          <tr><td>restaurants mystic ct</td><td class="n">2,126</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note" style="margin:12px 0 0">Google Business Profile figures cover August 1 through early December 2026,
+      as reported by Google.</p>
   </div>
 </section>
 
