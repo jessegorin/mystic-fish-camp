@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mystic Fish Camp Year-End Review</title>
+<style>
+  :root {
+    --navy:#001f52; --heading-navy:#0a2540; --brand-blue:#1B51A4;
+    --accent-blue:#3B82F6; --accent-cyan:#06B6D4;
+    --ink:#0a1628; --ink-body:#3b4563; --ink-muted:#6b7a99; --ink-subtle:#8b95ad;
+    --surface:#fff; --surface-raised:#f8f9fc; --surface-cool:#f0f3fa;
+    --border:#e2e8f0; --border-subtle:#eef2f7;
+    --good:#1d7a44; --good-bg:#e7f4ec; --watch:#9a6207; --watch-bg:#fdf4e3;
+    --font-head:"Lato","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --font-data:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--surface);color:var(--ink-body);
+       font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-head);color:var(--heading-navy);margin:0;text-wrap:balance}
+
+  /* masthead */
+  .masthead{background:linear-gradient(165deg,#020817 0%,#001131 35%,#001f52 68%,#0c2d6b 100%);
+            padding:54px 0 60px;position:relative;overflow:hidden}
+  .masthead::after{content:"";position:absolute;inset:0;opacity:.04;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+    background-size:60px 60px}
+  .orb{position:absolute;width:620px;height:620px;right:-190px;top:-290px;border-radius:50%;
+       background:radial-gradient(circle,rgba(59,130,246,.16) 0%,transparent 70%);filter:blur(60px);pointer-events:none}
+  .inner{max-width:1080px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+  .eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#38bdf8;margin:0 0 14px}
+  .masthead h1{color:#fff;font-size:2.9rem;font-weight:900;line-height:1.07;letter-spacing:-.02em;max-width:15ch}
+  .lede{color:#b4c6e0;font-size:1.08rem;line-height:1.6;max-width:62ch;margin:18px 0 0}
+  .meta-strip{display:flex;flex-wrap:wrap;gap:30px;margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+  .meta-item .k{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:#7ba3d4;margin-bottom:4px}
+  .meta-item .v{color:#fff;font-size:14.5px;font-weight:600}
+
+  /* kpi band */
+  .kpi-band{max-width:1080px;margin:-30px auto 0;padding:0 32px;position:relative;z-index:2;
+            display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 20px 18px;
+       box-shadow:0 8px 24px rgba(10,22,40,.08);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;
+               background:linear-gradient(135deg,#1B51A4,#3B82F6,#06B6D4)}
+  .kpi .label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:var(--ink-muted);margin-bottom:8px}
+  .kpi .value{font-family:var(--font-head);font-size:1.95rem;font-weight:800;color:var(--navy);line-height:1.05;letter-spacing:-.02em}
+  .kpi .value .unit{font-size:1.15rem;font-weight:700;vertical-align:.32em;margin-right:1px}
+  .kpi .sub{font-size:12.5px;color:var(--ink-muted);margin-top:7px;line-height:1.45}
+  .up{color:var(--good);font-weight:700}
+  .dn{color:var(--watch);font-weight:700}
+
+  /* sections */
+  section{max-width:1080px;margin:0 auto;padding:52px 32px 0}
+  .sec-head{margin-bottom:22px}
+  .sec-head .eyebrow{color:var(--accent-blue)}
+  .sec-head h2{font-size:1.85rem;font-weight:800;line-height:1.2;letter-spacing:-.015em}
+  .sec-head p{color:var(--ink-muted);max-width:66ch;margin:10px 0 0;font-size:1.02rem}
+
+  .panel{background:linear-gradient(180deg,#fff 0%,#f8f9fc 55%,#fff 100%);
+         border:1px solid var(--border);border-radius:18px;padding:26px 24px 20px;margin-top:6px}
+  .panel.tight{padding:22px 24px 16px}
+  .chart-title{font-family:var(--font-head);font-size:14.5px;font-weight:700;color:var(--heading-navy);margin:0 0 2px}
+  .chart-note{font-size:12.5px;color:var(--ink-muted);margin:0 0 14px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .ax{font-size:11px;fill:var(--ink-subtle);font-family:var(--font-data)}
+  .val{font-size:10.5px;fill:var(--ink-muted);font-family:var(--font-data);
+       paint-order:stroke;stroke:#fbfcfe;stroke-width:3.5px;stroke-linejoin:round}
+  .val.strong{fill:var(--navy);font-weight:700}
+  .mon{font-size:11px;fill:var(--ink-muted)}
+  .era{font-size:11px;fill:var(--ink-subtle);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  .era.strong{fill:var(--brand-blue)}
+  .grp{font-size:13px;fill:var(--heading-navy);font-weight:700}
+  .grp .up{fill:var(--good)}
+  .annot{font-size:11px;fill:var(--heading-navy);font-weight:600}
+
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 2px;font-size:12.5px;color:var(--ink-body)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .dash{width:20px;border-top:2px dashed #0a2540;opacity:.6;display:inline-block}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+     color:var(--ink-muted);padding:0 12px 9px;border-bottom:1px solid var(--border)}
+  td{padding:9px 12px;border-bottom:1px solid var(--border-subtle);color:var(--ink-body)}
+  td.n{font-family:var(--font-data);text-align:right;color:var(--ink);white-space:nowrap}
+  td.t{color:var(--ink-muted);font-size:13px}
+  tr.hl td{background:#f2f6fd;font-weight:600;color:var(--navy)}
+  tr.tot td{border-top:1.5px solid var(--border);border-bottom:none;font-weight:700;color:var(--navy)}
+  .table-wrap{overflow-x:auto;margin-top:4px}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand-blue);padding:6px 0}
+  summary:hover{color:var(--accent-blue)}
+
+  .note{border-left:3px solid var(--accent-blue);background:var(--surface-cool);
+        border-radius:0 12px 12px 0;padding:16px 20px;margin-top:18px;font-size:14.5px;color:var(--ink-body)}
+  .note.watch{border-left-color:#d9a441;background:var(--watch-bg)}
+  .note.good{border-left-color:var(--good);background:var(--good-bg)}
+  .note b{color:var(--heading-navy)}
+  .note .h{display:block;font-family:var(--font-head);font-weight:800;color:var(--heading-navy);
+           font-size:15px;margin-bottom:5px}
+
+  /* product grid */
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+  .prod{border:1px solid var(--border);border-radius:14px;padding:15px 16px 14px;background:#fff}
+  .prod .tag{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;
+             letter-spacing:1px;padding:3px 9px;border-radius:20px;margin-bottom:9px}
+  .prod.live .tag{background:var(--good-bg);color:var(--good)}
+  .prod.ready .tag{background:#eaf1fd;color:var(--brand-blue)}
+  .prod.paused .tag{background:var(--watch-bg);color:var(--watch)}
+  .prod .name{display:block;font-family:var(--font-head);font-weight:800;color:var(--heading-navy);
+              font-size:14.5px;line-height:1.25;margin-bottom:5px}
+  .prod .desc{display:block;font-size:12.5px;color:var(--ink-muted);line-height:1.5}
+  .grid-label{font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--heading-navy);
+              text-transform:uppercase;letter-spacing:.8px;margin:26px 0 12px}
+  .grid-label:first-child{margin-top:0}
+
+  footer{max-width:1080px;margin:56px auto 0;padding:24px 32px 52px;border-top:1px solid var(--border);
+         color:var(--ink-subtle);font-size:12.5px}
+  footer b{color:var(--navy)}
+
+  @media (max-width:900px){
+    .kpi-band{grid-template-columns:repeat(2,1fr)}
+    .two{grid-template-columns:1fr}
+    .prod-grid{grid-template-columns:repeat(2,1fr)}
+    .masthead h1{font-size:2.2rem}
+  }
+  @media (max-width:560px){
+    .masthead{padding:40px 0 52px}
+    .inner{padding:0 20px}
+    section{padding:40px 20px 0}
+    .kpi-band{grid-template-columns:1fr;padding:0 20px}
+    .prod-grid{grid-template-columns:1fr}
+    .masthead h1{font-size:1.9rem}
+    footer{padding:24px 20px 40px}
+  }
+  @media print{
+    body{font-size:12.5px}
+    .masthead{padding:30px 0 34px}
+    .masthead h1{font-size:2rem}
+    .kpi-band{margin-top:-22px;gap:10px}
+    .kpi{box-shadow:none}
+    section{padding:26px 24px 0;break-inside:avoid}
+    .panel{break-inside:avoid}
+    .prod{break-inside:avoid}
+    details{display:none}
+    .orb{display:none}
+  }
+
+  .seg-lbl{font-size:11px;fill:#fff;font-weight:700;font-family:var(--font-data)}
+  .row-lbl{font-size:12px;fill:var(--heading-navy);font-weight:600}
+  .rank{font-family:var(--font-head);font-weight:900;font-size:1.5rem;color:var(--navy)}
+  .rank.mid{color:var(--brand-blue)}
+  rect.hit:hover{opacity:.85}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="orb"></div>
+  <div class="inner">
+    <p class="eyebrow">Chowly &middot; Year-End Review</p>
+    <h1>Your first season on Chowly</h1>
+    <p class="lede">Online ordering and your new website went live on July 29, right as summer peaked.
+      This review covers August through November 2026: online sales, website traffic, where you show up
+      on Google, and your Google ads.</p>
+    <div class="meta-strip">
+      <div class="meta-item"><span class="k">Prepared for</span><span class="v">Mystic Fish Camp &middot; Mystic, CT</span></div>
+      <div class="meta-item"><span class="k">Reporting period</span><span class="v">Aug 1 &ndash; Nov 30, 2026</span></div>
+      <div class="meta-item"><span class="k">Report date</span><span class="v">December 2, 2026</span></div>
+      <div class="meta-item"><span class="k">Prepared by</span><span class="v">Jesse Gorin, Customer Success</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="kpi-band">
+  <div class="kpi">
+    <div class="label">Online sales</div>
+    <div class="value"><span class="unit">$</span>24,309</div>
+    <div class="sub">450 orders through your own ordering page, August through November</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Average order</div>
+    <div class="value"><span class="unit">$</span>54.02</div>
+    <div class="sub">95% of orders were pickup</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Website visits</div>
+    <div class="value">7,966</div>
+    <div class="sub">October and November, the first two months with site tracking</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Google ads return</div>
+    <div class="value">2.3x</div>
+    <div class="sub">$1,416 in tracked online orders on $609 of ad spend</div>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Online sales</p>
+    <h2>A big August, then a steady off-season</h2>
+    <p>August was your summer peak. From September on, online sales settled at a consistent level for the
+      off-season instead of falling away. Every order came through your own ordering page and went straight
+      into Toast, with no marketplace commission.</p>
+  </div>
+  <div class="panel">
+    <p class="chart-title">Online ordering sales by month</p>
+    <p class="chart-note">Completed orders only. Food and beverage before tax, tips and delivery fees.</p>
+    <svg viewBox="0 0 880 280" role="img" aria-label="Online ordering sales by month, August through November 2026"><line x1="66" y1="236.0" x2="862" y2="236.0" stroke="#e8edf6" stroke-width="1"/><text x="54" y="240.0" text-anchor="end" class="ax">$0k</text><line x1="66" y1="184.5" x2="862" y2="184.5" stroke="#e8edf6" stroke-width="1"/><text x="54" y="188.5" text-anchor="end" class="ax">$2.5k</text><line x1="66" y1="133.0" x2="862" y2="133.0" stroke="#e8edf6" stroke-width="1"/><text x="54" y="137.0" text-anchor="end" class="ax">$5k</text><line x1="66" y1="81.5" x2="862" y2="81.5" stroke="#e8edf6" stroke-width="1"/><text x="54" y="85.5" text-anchor="end" class="ax">$7.5k</text><line x1="66" y1="30.0" x2="862" y2="30.0" stroke="#e8edf6" stroke-width="1"/><text x="54" y="34.0" text-anchor="end" class="ax">$10k</text><path class="hit" d="M119.5,236 V36.6 Q119.5,32.6 123.5,32.6 H207.5 Q211.5,32.6 211.5,36.6 V236 Z" fill="#1B51A4"><title>Aug 2026: $9,871.50 from 165 orders</title></path><text x="165.5" y="24.6" text-anchor="middle" class="val strong">$9,872</text><text x="165.5" y="254" text-anchor="middle" class="mon">Aug</text><text x="165.5" y="269" text-anchor="middle" class="ax">165 orders</text><path class="hit" d="M318.5,236 V140.3 Q318.5,136.3 322.5,136.3 H406.5 Q410.5,136.3 410.5,140.3 V236 Z" fill="#1B51A4"><title>Sep 2026: $4,842.00 from 111 orders</title></path><text x="364.5" y="128.3" text-anchor="middle" class="val">$4,842</text><text x="364.5" y="254" text-anchor="middle" class="mon">Sep</text><text x="364.5" y="269" text-anchor="middle" class="ax">111 orders</text><path class="hit" d="M517.5,236 V133.9 Q517.5,129.9 521.5,129.9 H605.5 Q609.5,129.9 609.5,133.9 V236 Z" fill="#1B51A4"><title>Oct 2026: $5,152.00 from 96 orders</title></path><text x="563.5" y="121.9" text-anchor="middle" class="val">$5,152</text><text x="563.5" y="254" text-anchor="middle" class="mon">Oct</text><text x="563.5" y="269" text-anchor="middle" class="ax">96 orders</text><path class="hit" d="M716.5,236 V148.5 Q716.5,144.5 720.5,144.5 H804.5 Q808.5,144.5 808.5,148.5 V236 Z" fill="#1B51A4"><title>Nov 2026: $4,443.48 from 78 orders</title></path><text x="762.5" y="136.5" text-anchor="middle" class="val">$4,443</text><text x="762.5" y="254" text-anchor="middle" class="mon">Nov</text><text x="762.5" y="269" text-anchor="middle" class="ax">78 orders</text><line x1="66" y1="236" x2="862" y2="236" stroke="#94a3b8" stroke-width="1"/></svg>
+    <details>
+      <summary>Show the underlying numbers</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Month</th><th style="text-align:right">Orders</th><th style="text-align:right">Sales</th>
+            <th style="text-align:right">Avg order</th><th style="text-align:right">Pickup</th><th style="text-align:right">Delivery</th></tr></thead>
+          <tbody><tr><td>August</td><td class="n">165</td><td class="n">$9,871.50</td><td class="n">$59.83</td><td class="n">158</td><td class="n">7</td></tr><tr><td>September</td><td class="n">111</td><td class="n">$4,842.00</td><td class="n">$43.62</td><td class="n">107</td><td class="n">4</td></tr><tr><td>October</td><td class="n">96</td><td class="n">$5,152.00</td><td class="n">$53.67</td><td class="n">91</td><td class="n">5</td></tr><tr><td>November</td><td class="n">78</td><td class="n">$4,443.48</td><td class="n">$56.97</td><td class="n">73</td><td class="n">5</td></tr>
+            <tr class="tot"><td>Total</td><td class="n">450</td><td class="n">$24,308.98</td><td class="n">$54.02</td>
+              <td class="n">429</td><td class="n">21</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Website</p>
+    <h2>Where your website visitors come from</h2>
+    <p>Visitor tracking on your new site began October 1, so this section covers October and November.
+      Most guests arrive directly or from Google search. The bottom bar shows how the guests who placed an
+      order arrived.</p>
+  </div>
+  <div class="panel">
+    <p class="chart-title">Share of website visits and orders by source</p>
+    <p class="chart-note">Direct means typing your address, a bookmark, or a link from your Google listing. Other is email and Facebook.</p>
+    <svg viewBox="0 0 880 178" role="img" aria-label="Share of website visits and orders by source"><text x="138" y="31.0" text-anchor="end" class="row-lbl">October visits</text><rect class="hit" x="150.0" y="10" width="382.8" height="34" fill="#1B51A4"><title>October visits, Direct: 2,693 (54%)</title></rect><text x="158.0" y="31.0" class="seg-lbl">54%</text><rect class="hit" x="534.8" y="10" width="247.3" height="34" fill="#0891B2"><title>October visits, Google search: 1,745 (35%)</title></rect><text x="542.8" y="31.0" class="seg-lbl">35%</text><rect class="hit" x="784.1" y="10" width="69.0" height="34" fill="#2563EB"><title>October visits, Google ads: 497 (10%)</title></rect><text x="792.1" y="31.0" class="seg-lbl">10%</text><rect class="hit" x="855.1" y="10" width="4.9" height="34" fill="#cbd5e1"><title>October visits, Other: 48 (1%)</title></rect><text x="138" y="87.0" text-anchor="end" class="row-lbl">November visits</text><rect class="hit" x="150.0" y="66" width="375.4" height="34" fill="#1B51A4"><title>November visits, Direct: 1,581 (53%)</title></rect><text x="158.0" y="87.0" class="seg-lbl">53%</text><rect class="hit" x="527.4" y="66" width="262.2" height="34" fill="#0891B2"><title>November visits, Google search: 1,107 (37%)</title></rect><text x="535.4" y="87.0" class="seg-lbl">37%</text><rect class="hit" x="791.6" y="66" width="65.1" height="34" fill="#2563EB"><title>November visits, Google ads: 281 (9%)</title></rect><text x="799.6" y="87.0" class="seg-lbl">9%</text><rect class="hit" x="858.7" y="66" width="1.3" height="34" fill="#cbd5e1"><title>November visits, Other: 14 (0%)</title></rect><text x="138" y="143.0" text-anchor="end" class="row-lbl">Oct and Nov orders</text><rect class="hit" x="150.0" y="122" width="376.9" height="34" fill="#1B51A4"><title>Oct and Nov orders, Direct: 124 (53%)</title></rect><text x="158.0" y="143.0" class="seg-lbl">53%</text><rect class="hit" x="528.9" y="122" width="288.3" height="34" fill="#0891B2"><title>Oct and Nov orders, Google search: 95 (41%)</title></rect><text x="536.9" y="143.0" class="seg-lbl">41%</text><rect class="hit" x="819.2" y="122" width="40.8" height="34" fill="#2563EB"><title>Oct and Nov orders, Google ads: 14 (6%)</title></rect></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:#1B51A4"></i> Direct</span>
+      <span><i class="dot" style="background:#0891B2"></i> Google search</span>
+      <span><i class="dot" style="background:#2563EB"></i> Google ads</span>
+      <span><i class="dot" style="background:#cbd5e1"></i> Other</span>
+    </div>
+    <details>
+      <summary>Show the underlying numbers</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Source</th><th style="text-align:right">October visits</th><th style="text-align:right">November visits</th>
+            <th style="text-align:right">Oct and Nov orders</th></tr></thead>
+          <tbody><tr><td>Direct</td><td class="n">2,693</td><td class="n">1,581</td><td class="n">124</td></tr><tr><td>Google search</td><td class="n">1,745</td><td class="n">1,107</td><td class="n">95</td></tr><tr><td>Google ads</td><td class="n">497</td><td class="n">281</td><td class="n">14</td></tr><tr><td>Other</td><td class="n">48</td><td class="n">14</td><td class="n">0</td></tr></tbody>
+        </table>
+      </div>
+      <p class="chart-note" style="margin-top:10px">Order counts here come from website analytics and run higher than the
+        sales figures above, because a guest who reloads the confirmation page is counted again. Use them for the split,
+        not the total.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Search</p>
+    <h2>Where you show up on Google Maps</h2>
+    <p>Visits from Google search were 1,745 in October and
+      1,107 in November, tracking the season. We checked where you rank
+      on Google Maps for three common searches, run from downtown Mystic on December 2.</p>
+  </div>
+  <div class="panel tight">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Search</th><th style="text-align:right">Your position</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>seafood restaurant</td><td class="n"><span class="rank">#3</span></td><td class="t">In the top three, the spots Google shows first on Maps</td></tr>
+          <tr><td>fish and chips</td><td class="n"><span class="rank">#3</span></td><td class="t">In the top three</td></tr>
+          <tr><td>lobster roll</td><td class="n"><span class="rank mid">#10</span></td><td class="t">Room to climb on one of your signature items</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Google Business Profile</p>
+    <h2>Your Google listing</h2>
+    <p>Your listing holds a <b>4.5 star</b> rating from <b>299 reviews</b>, with 233 of them five stars.
+      The two restaurants ranked above you for "seafood restaurant" each have more than 1,700 reviews,
+      so review count is the biggest lever for moving up.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Google Search Ads</p>
+    <h2>What your ads delivered</h2>
+    <p>Your ads were shown 97,789 times and drew 6,646 clicks. Beyond the 31 online orders Google
+      tracked back to an ad, people used your ads to get directions 850 times and to call you 41 times.</p>
+  </div>
+  <div class="panel tight">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Month</th><th style="text-align:right">Ad spend</th><th style="text-align:right">Clicks</th>
+          <th style="text-align:right">Online orders</th><th style="text-align:right">Order value</th></tr></thead>
+        <tbody><tr><td>Aug</td><td class="n">$152.20</td><td class="n">1,422</td><td class="n">5</td><td class="n">$160.00</td></tr><tr><td>Sep</td><td class="n">$152.97</td><td class="n">2,438</td><td class="n">12</td><td class="n">$427.00</td></tr><tr><td>Oct</td><td class="n">$152.38</td><td class="n">1,766</td><td class="n">8</td><td class="n">$472.50</td></tr><tr><td>Nov</td><td class="n">$151.86</td><td class="n">1,020</td><td class="n">6</td><td class="n">$356.50</td></tr>
+          <tr class="tot"><td>Total</td><td class="n">$609.41</td><td class="n">6,646</td><td class="n">31</td><td class="n">$1,416.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note" style="margin:12px 0 0">Online orders count only orders Google could tie to an ad click. Guests who saw
+      an ad and ordered later, or walked in, are not included, so the true return is likely higher.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">The full picture</p>
+    <h2>Everything Chowly is running for you</h2>
+    <p>The products live on your account today, and the one already included that is not switched on yet.</p>
+  </div>
+  <div class="panel tight">
+    <p class="grid-label">Live today</p>
+    <div class="prod-grid">
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Chowly Online Ordering</span>
+        <span class="desc">Your own ordering page and checkout. 450 orders and $24,309 since August 1.</span></div>
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Toast POS integration</span>
+        <span class="desc">Every online order drops straight into Toast, with nothing re-keyed by hand.</span></div>
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Website</span>
+        <span class="desc">Your Chowly-built website, sending guests straight to your ordering page.</span></div>
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Google Search Ads</span>
+        <span class="desc">6,646 clicks since August, pointed at your ordering page.</span></div>
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Google Business Profile</span>
+        <span class="desc">Chowly manages your Google listing and updates it for you.</span></div>
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Email marketing</span>
+        <span class="desc">Every online order adds the guest to your list, ready for your next campaign.</span></div>
+      <div class="prod live"><span class="tag">Live</span>
+        <span class="name">Guest surveys</span>
+        <span class="desc">Diners are asked for feedback after ordering, and the responses come back to you.</span></div>
+    </div>
+    <p class="grid-label">Included, not switched on yet</p>
+    <div class="prod-grid">
+      <div class="prod ready"><span class="tag">Ready</span>
+        <span class="name">Mobile app</span>
+        <span class="desc">Your own branded ordering app, so summer regulars can reorder in a couple of taps.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Next season</p>
+    <h2>Ideas for summer 2027</h2>
+    <p>Next summer is your first full season with online ordering live from day one.</p>
+  </div>
+  <div class="note">
+    <span class="h">Grow your Google reviews over the winter</span>
+    A steady, simple ask from your regulars over the off-season builds the count before the summer rush,
+    when new visitors are deciding where to eat.
+  </div>
+  <div class="note">
+    <span class="h">Win the lobster roll search</span>
+    Your Poor Man's Lobster Roll is one of your best-known items, but you rank tenth for "lobster roll".
+    Featuring it on your Google listing with photos and a description can help close that gap.
+  </div>
+  <div class="note">
+    <span class="h">Launch the mobile app before Memorial Day</span>
+    It is already included in your plan. Having it ready by late spring gives returning summer guests the
+    fastest way to reorder.
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">Method</p>
+    <h2>What these numbers cover</h2>
+  </div>
+  <div class="panel tight">
+    <p style="margin-top:0;font-size:14.5px">
+      <b style="color:var(--heading-navy)">Where the figures come from.</b> Sales come from Chowly's order records
+      and count completed orders only. Website figures come from visitor tracking on your Chowly site. Ad figures
+      come from your Google Ads account. Rankings were checked on Google Maps on December 2, 2026.
+    </p>
+    <p style="font-size:14.5px;margin-bottom:6px">
+      <b style="color:var(--heading-navy)">What this does not measure.</b> This report covers online orders only.
+      It does not include dine-in or counter sales, so it is not a picture of total restaurant revenue. Your
+      business is seasonal, so month-to-month changes mostly reflect the time of year.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Prepared by <b>Chowly</b> for Mystic Fish Camp &middot; December 2, 2026 &middot; Questions? Reply to Jesse Gorin. &nbsp;chowly.com
+</footer>
+
+</body>
+</html>
